@@ -1,0 +1,288 @@
+#include<stdio.h>
+#include<stdlib.h>
+struct Node {
+    int data;
+    struct Node *next;
+};
+struct Node* createNode(int data) {
+    struct Node *newNode = (struct Node*)malloc(sizeof(struct Node));
+    if (newNode == NULL) {
+        printf("Memory allocation failed!\n");
+        exit(1);
+    }
+    newNode->data = data;
+    newNode->next = NULL;
+    return newNode;
+}
+void insertEnd(struct Node **head, int data) {
+    struct Node *newNode = createNode(data);
+    if (*head == NULL) {
+        *head = newNode;
+        return;
+    }
+    struct Node *temp = *head;
+    while (temp->next != NULL) {
+        temp = temp->next;
+    }
+    temp->next = newNode;
+}
+void display(struct Node *head) {
+    if (head == NULL) {
+        printf("List is empty.\n");
+        return;
+    }
+    struct Node *temp = head;
+    while (temp != NULL) {
+        printf("%d -> ", temp->data);
+        temp = temp->next;
+    }
+    printf("NULL\n");
+}
+void sortList(struct Node *head) {
+    if (head == NULL) {
+        printf("List is empty, cannot sort.\n");
+        return;
+    }
+    struct Node *i, *j;
+    int temp;
+    for (i = head; i->next != NULL; i = i->next) {
+        for (j = i->next; j != NULL; j = j->next) {
+            if (i->data > j->data) {
+                temp = i->data;
+                i->data = j->data;
+                j->data = temp;
+            }
+        }
+    }
+    printf("List sorted successfully.\n");
+}
+void reverseList(struct Node **head) {
+    if (*head == NULL) {
+        printf("List is empty, cannot reverse.\n");
+        return;
+    }
+    struct Node *prev = NULL;
+    struct Node *curr = *head;
+    struct Node *next = NULL;
+
+    while (curr != NULL) {
+        next = curr->next;
+        curr->next = prev;
+        prev = curr;
+        curr = next;
+    }
+    *head = prev;
+    printf("List reversed successfully.\n");
+}
+void concatenateLists(struct Node **head1, struct Node **head2) {
+    if (*head1 == NULL) {
+        *head1 = *head2;
+    } else if (*head2 != NULL) {
+        struct Node *temp = *head1;
+        while (temp->next != NULL) {
+            temp = temp->next;
+        }
+        temp->next = *head2;
+    }
+    *head2 = NULL;
+    printf("Lists concatenated into List 1 successfully.\n");
+}
+int main() {
+    struct Node *head1 = NULL;
+    struct Node *head2 = NULL;
+    int choice, value;
+
+    while (1) {
+        printf("\n--- SINGLY LINKED LIST OPERATIONS ---\n");
+        printf("1. Insert into List 1\n");
+        printf("2. Insert into List 2\n");
+        printf("3. Display List 1 & List 2\n");
+        printf("4. Sort List 1\n");
+        printf("5. Reverse List 1\n");
+        printf("6. Concatenate List 2 into List 1\n");
+        printf("7. Exit\n");
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+
+        switch (choice) {
+            case 1:
+                printf("Enter value for List 1: ");
+                scanf("%d", &value);
+                insertEnd(&head1, value);
+                break;
+            case 2:
+                printf("Enter value for List 2: ");
+                scanf("%d", &value);
+                insertEnd(&head2, value);
+                break;
+            case 3:
+                printf("List 1: ");
+                display(head1);
+                printf("List 2: ");
+                display(head2);
+                break;
+            case 4:
+                sortList(head1);
+                printf("Sorted List 1: ");
+                display(head1);
+                break;
+            case 5:
+                reverseList(&head1);
+                printf("Reversed List 1: ");
+                display(head1);
+                break;
+            case 6:
+                concatenateLists(&head1, &head2);
+                printf("Concatenated List 1: ");
+                display(head1);
+                break;
+            case 7:
+                printf("Exiting program.\n");
+                exit(0);
+            default:
+                printf("Invalid choice! Please try again.\n");
+        }
+    }
+    return 0;
+}
+
+//--------------------------------------//
+ 
+
+#include <stdio.h>
+#include <stdlib.h>
+
+struct Node {
+    int data;
+    struct Node *next;
+};
+struct Node *top = NULL;
+struct Node *front = NULL;
+struct Node *rear = NULL;
+
+void push(int item) {
+    struct Node *newNode = (struct Node*)malloc(sizeof(struct Node));
+    if (newNode == NULL) {
+        printf("Stack Overflow! Memory allocation failed.\n");
+        return;
+    }
+    newNode->data = item;
+    newNode->next = top;
+    top = newNode;
+    printf("Pushed %d onto Stack.\n", item);
+}
+void pop() {
+    if (top == NULL) {
+        printf("Stack Underflow! Stack is empty.\n");
+        return;
+    }
+    struct Node *temp = top;
+    printf("Popped %d from Stack.\n", temp->data);
+    top = top->next;
+    free(temp);
+}
+void displayStack() {
+    if (top == NULL) {
+        printf("Stack is empty.\n");
+        return;
+    }
+    struct Node *temp = top;
+    printf("Stack (Top -> Bottom): ");
+    while (temp != NULL) {
+        printf("%d -> ", temp->data);
+        temp = temp->next;
+    }
+    printf("NULL\n");
+}
+void enqueue(int item) {
+    struct Node *newNode = (struct Node*)malloc(sizeof(struct Node));
+    if (newNode == NULL) {
+        printf("Queue Overflow! Memory allocation failed.\n");
+        return;
+    }
+    newNode->data = item;
+    newNode->next = NULL;
+
+    if (front == NULL) {
+        front = rear = newNode;
+    } else {
+        rear->next = newNode;
+        rear = newNode;
+    }
+    printf("Enqueued %d into Queue.\n", item);
+}
+void dequeue() {
+    if (front == NULL) {
+        printf("Queue Underflow! Queue is empty.\n");
+        return;
+    }
+    struct Node *temp = front;
+    printf("Dequeued %d from Queue.\n", temp->data);
+    front = front->next;
+
+    if (front == NULL) {
+        rear = NULL;
+    }
+    free(temp);
+}
+void displayQueue() {
+    if (front == NULL) {
+        printf("Queue is empty.\n");
+        return;
+    }
+    struct Node *temp = front;
+    printf("Queue (Front -> Rear): ");
+    while (temp != NULL) {
+        printf("%d -> ", temp->data);
+        temp = temp->next;
+    }
+    printf("NULL\n");
+}
+int main() {
+    int choice, value;
+
+    while (1) {
+        printf("\n--- STACK & QUEUE USING SINGLY LINKED LIST ---\n");
+        printf("1. Stack: Push\n");
+        printf("2. Stack: Pop\n");
+        printf("3. Stack: Display\n");
+        printf("4. Queue: Enqueue\n");
+        printf("5. Queue: Dequeue\n");
+        printf("6. Queue: Display\n");
+        printf("7. Exit\n");
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+
+        switch (choice) {
+            case 1:
+                printf("Enter value to push: ");
+                scanf("%d", &value);
+                push(value);
+                break;
+            case 2:
+                pop();
+                break;
+            case 3:
+                displayStack();
+                break;
+            case 4:
+                printf("Enter value to enqueue: ");
+                scanf("%d", &value);
+                enqueue(value);
+                break;
+            case 5:
+                dequeue();
+                break;
+            case 6:
+                displayQueue();
+                break;
+            case 7:
+                printf("Exiting program.\n");
+                exit(0);
+            default:
+                printf("Invalid choice! Please try again.\n");
+        }
+    }
+    return 0;
+}
+
