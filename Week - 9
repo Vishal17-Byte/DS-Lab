@@ -1,4 +1,3 @@
-
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -36,10 +35,8 @@ void insertRecord(int key, char name[]) {
             printf("Error: Duplicate key %d already exists at address %02d.\n", key, index);
             return;
         }
-
         i++;
         index = (originalIndex + i) % m;
-
         if (index == originalIndex) {
             printf("Hash Table Overflow! Cannot insert key %d.\n", key);
             return;
@@ -64,33 +61,28 @@ void searchRecord(int key) {
 
     while (hashTable[index].isOccupied == 1) {
         if (hashTable[index].key == key) {
-            printf("\nRecord Found at Address %02d -> Key: %d | Name: %s\n",
-                   index, hashTable[index].key, hashTable[index].name);
+            printf("\nRecord Found at Address %02d -> Key: %d | Name: %s\n", index, hashTable[index].key, hashTable[index].name);
             return;
         }
-
         i++;
         index = (originalIndex + i) % m;
-
         if (index == originalIndex) {
             break;
         }
     }
-
     printf("\nRecord with Key %d not found in the Hash Table.\n", key);
 }
 
 void displayTable() {
-
     printf("Address (L) | Key (K) | Employee Name\n");
-
     for (int i = 0; i < m; i++) {
         if (hashTable[i].isOccupied == 1) {
-            printf("    %02d      |  %04d   | %s\n", i, hashTable[i].key, hashTable[i].name);
+            printf(" %02d | %04d | %s\n", i, hashTable[i].key, hashTable[i].name);
         } else {
-            printf("    %02d      |  ----   | [Empty]\n", i);
+            printf(" %02d | ---- | [Empty]\n", i);
         }
-    }
+    }
+}
 
 int main() {
     int n, key, choice;
@@ -125,8 +117,7 @@ int main() {
         }
 
         printf("Enter Employee Name: ");
-        scanf(" %[^\n]", name);
-
+        scanf(" %49[^\n]", name);
         insertRecord(key, name);
     }
 
@@ -153,6 +144,5 @@ int main() {
                 printf("Invalid choice! Try again.\n");
         }
     }
-
     return 0;
 }
